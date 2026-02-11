@@ -9,7 +9,7 @@ const T = {
 };
 
 // Feedback: Google Sheet via Apps Script (set your deployed web app URL here)
-const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbwPlaceholder/exec";
+const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbzDw4zvhB2YQ1Y8TDxZiBp-DH0l4NWfm8wEEgd0GpTEeI3jaQ8UxMxvUs45XdapIaZL/exec";
 
 // Ramadan 2026 starts approx Feb 17, 2026 (subject to moon sighting)
 const RAMADAN_START = new Date("2026-02-17T00:00:00");
