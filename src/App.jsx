@@ -1219,21 +1219,17 @@ export default function ZakatBuddy(){
       <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:`radial-gradient(ellipse at 20% 20%,${T.emD}15 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,${T.goldD}10 0%,transparent 50%)`,pointerEvents:"none"}}/>
       <div className="zb-ctr" style={s.ctr}>
         {header}
-        {/* Zakat Result */}
-        <div style={{background:(calc.meetsNisab&&!calc.hawlBroken?T.em:T.err)+"15",border:`1px solid ${(calc.meetsNisab&&!calc.hawlBroken?T.em:T.err)}33`,borderRadius:12,padding:24,textAlign:"center",margin:"20px 0 16px"}}>
-          <div style={{fontSize:13,color:T.txtS,textTransform:"uppercase",letterSpacing:1}}>{calc.meetsNisab&&!calc.hawlBroken?"Your Zakat Due":"Zakat Status"}</div>
+        {/* Zakat Result + Wealth Summary */}
+        <div style={{background:(calc.meetsNisab&&!calc.hawlBroken?T.em:T.err)+"15",border:`1px solid ${(calc.meetsNisab&&!calc.hawlBroken?T.em:T.err)}33`,borderRadius:12,padding:16,textAlign:"center",margin:"12px 0 10px"}}>
+          <div style={{fontSize:12,color:T.txtS,textTransform:"uppercase",letterSpacing:1}}>{calc.meetsNisab&&!calc.hawlBroken?"Your Zakat Due":"Zakat Status"}</div>
           {calc.meetsNisab&&!calc.hawlBroken?(
-            <><div style={{fontSize:40,fontWeight:800,color:T.goldL,margin:"8px 0",letterSpacing:"-1px"}}>{fmt(calc.total)}</div><div style={{fontSize:13,color:T.txtS}}>2.5% on {fmt(calc.eff)}{calc.agrZ>0?` + agricultural Zakat of ${fmt(calc.agrZ)}`:""}</div></>
+            <><div style={{fontSize:36,fontWeight:800,color:T.goldL,margin:"4px 0",letterSpacing:"-1px"}}>{fmt(calc.total)}</div><div style={{fontSize:12,color:T.txtS}}>2.5% on {fmt(calc.eff)}{calc.agrZ>0?` + agricultural Zakat of ${fmt(calc.agrZ)}`:""}</div></>
           ):calc.hawlBroken?(
-            <><div style={{fontSize:24,fontWeight:800,color:T.err,margin:"8px 0"}}>Hawl Not Complete</div><div style={{fontSize:13,color:T.txtS}}>Wealth dropped below Nisab ({fmt(calc.nisab)}) during the year.</div></>
+            <><div style={{fontSize:22,fontWeight:800,color:T.err,margin:"4px 0"}}>Hawl Not Complete</div><div style={{fontSize:12,color:T.txtS}}>Wealth dropped below Nisab ({fmt(calc.nisab)}) during the year.</div></>
           ):(
-            <><div style={{fontSize:24,fontWeight:800,color:T.txtS,margin:"8px 0"}}>Below Nisab</div><div style={{fontSize:13,color:T.txtS}}>Net wealth {fmt(calc.net)} is below Nisab of {fmt(calc.nisab)}.</div></>
+            <><div style={{fontSize:22,fontWeight:800,color:T.txtS,margin:"4px 0"}}>Below Nisab</div><div style={{fontSize:12,color:T.txtS}}>Net wealth {fmt(calc.net)} is below Nisab of {fmt(calc.nisab)}.</div></>
           )}
-        </div>
-
-        {/* Wealth Summary */}
-        <div style={{...s.card,padding:16,marginBottom:10}}>
-          <div style={{fontSize:15,fontWeight:700,color:T.txt,marginBottom:8}}>Wealth Summary</div>
+          <div style={{borderTop:`1px solid ${(calc.meetsNisab&&!calc.hawlBroken?T.em:T.err)}`,margin:"12px 0 10px",opacity:0.3}}/>
           <div className="zb-g3-sm" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
             {[{l:"Gross Wealth",v:fmt(calc.gross),c:T.txt},{l:"Deductions",v:`- ${fmt(calc.ded)}`,c:T.err},{l:"Net Zakatable",v:fmt(calc.net),c:T.emL}].map(x=>(
               <div key={x.l} style={{textAlign:"center",padding:8,background:T.bgS,borderRadius:6}}>
