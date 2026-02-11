@@ -8,6 +8,9 @@ const T = {
   brd: "#2D4F3E", err: "#EF4444",
 };
 
+// Feedback: Google Sheet via Apps Script (set your deployed web app URL here)
+const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbwPlaceholder/exec";
+
 // Ramadan 2026 starts approx Feb 17, 2026 (subject to moon sighting)
 const RAMADAN_START = new Date("2026-02-17T00:00:00");
 const getRamadanCountdown=()=>{
@@ -228,6 +231,10 @@ export default function ZakatBuddy(){
   const[goldKarat,setGoldKarat]=useState(saved?.goldKarat??24);
   const[expandedFaq,setExpandedFaq]=useState(null);
   const[showHomeWarning,setShowHomeWarning]=useState(false);
+  const[fbRating,setFbRating]=useState(0);
+  const[fbHover,setFbHover]=useState(0);
+  const[fbComment,setFbComment]=useState("");
+  const[fbSent,setFbSent]=useState(()=>{try{return localStorage.getItem("zakatbuddy-feedback")==="sent";}catch{return false;}});
 
   const curObj=CURRENCIES.find(c=>c.c===currency)||CURRENCIES[0];
   const sym=curObj.s;
@@ -1300,6 +1307,20 @@ export default function ZakatBuddy(){
           <button style={{...s.btnP,display:"flex",alignItems:"center",gap:6}} onClick={exportPDF}>📄 Download PDF Report</button>
           <button style={s.btnP} onClick={resetAll}>Start New Calculation</button>
         </div>
+
+        {/* Feedback Widget */}
+        {!fbSent&&<div style={{maxWidth:420,margin:"0 auto 24px",padding:20,background:T.surf,border:`1px solid ${T.brd}`,borderRadius:12,textAlign:"center"}}>
+          <div style={{fontSize:14,color:T.txt,marginBottom:12}}>How was your experience?</div>
+          <div style={{display:"flex",justifyContent:"center",gap:6,marginBottom:fbRating?12:0}}>
+            {[1,2,3,4,5].map(n=><span key={n} style={{fontSize:28,cursor:"pointer",color:(fbHover||fbRating)>=n?"#D4AF37":"#5E8A72",transition:"color 0.15s"}} onMouseEnter={()=>setFbHover(n)} onMouseLeave={()=>setFbHover(0)} onClick={()=>setFbRating(n)}>{(fbHover||fbRating)>=n?"★":"☆"}</span>)}
+          </div>
+          {fbRating>0&&<>
+            <textarea value={fbComment} onChange={e=>setFbComment(e.target.value)} placeholder="Any suggestions? (optional)" rows={2} style={{width:"100%",boxSizing:"border-box",padding:8,borderRadius:8,border:`1px solid ${T.brd}`,background:T.bgS,color:T.txt,fontSize:13,resize:"vertical",marginBottom:10,fontFamily:"inherit"}}/>
+            <button style={{...s.btnP,fontSize:13,padding:"8px 24px"}} onClick={()=>{try{fetch(FEEDBACK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({rating:fbRating,comment:fbComment})});}catch{}setFbSent(true);try{localStorage.setItem("zakatbuddy-feedback","sent");}catch{}}}>Submit Feedback</button>
+          </>}
+        </div>}
+        {fbSent&&<div style={{maxWidth:420,margin:"0 auto 24px",padding:16,background:T.surf,border:`1px solid ${T.brd}`,borderRadius:12,textAlign:"center",color:T.emL,fontSize:14}}>✅ Thank you for your feedback!</div>}
+
         {faqSection}
         <div style={{fontSize:11,color:T.txtM,marginTop:24,textAlign:"center",paddingBottom:24}}>Built by <a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none"}}>Sharique Shaikh</a>{" "}<a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none",fontSize:10}}>in</a> • Powered by Claude AI • Made with ❤️</div>
       </div>
