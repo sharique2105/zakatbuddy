@@ -1250,6 +1250,13 @@ export default function ZakatBuddy(){
           )}
         </div>
 
+        {/* Motivational Banner */}
+        <div style={{textAlign:"center",padding:"14px 20px",background:calc.meetsNisab&&!calc.hawlBroken?T.goldD+"22":T.emD+"15",border:`1px solid ${calc.meetsNisab&&!calc.hawlBroken?T.gold+"33":T.em+"33"}`,borderRadius:10,marginBottom:10}}>
+          <div style={{fontSize:15,fontWeight:700,color:T.goldL,marginBottom:4}}>{calc.meetsNisab&&!calc.hawlBroken?"\u{1F932} May Allah accept your Zakat":calc.hawlBroken?"\u{1F932} Stay steadfast":"\u{1F932} Your intention is noted"}</div>
+          <div style={{fontSize:12,fontStyle:"italic",color:T.txtS,marginBottom:6}}>{calc.meetsNisab&&!calc.hawlBroken?"\u201CTake from their wealth a charity to purify and sanctify them.\u201D \u2014 Quran 9:103":calc.hawlBroken?"\u201CAllah does not burden a soul beyond that it can bear.\u201D \u2014 Quran 2:286":"\u201CActions are judged by intentions.\u201D \u2014 Hadith (Bukhari)"}</div>
+          <div style={{fontSize:12,color:T.txtM,lineHeight:1.5}}>{calc.meetsNisab&&!calc.hawlBroken?"Your Zakat purifies your wealth and uplifts those in need. Pay it with a joyful heart.":calc.hawlBroken?"Your wealth dipped below Nisab during the year, so Zakat isn\u2019t due now. Keep tracking \u2014 may Allah bless your efforts.":"Even though Zakat isn\u2019t due this year, your effort to check shows sincerity. May Allah increase your blessings."}</div>
+        </div>
+
         {/* Breakdown */}
         {calc.bd.length>0&&(
           <div style={s.card}>
