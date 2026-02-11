@@ -188,9 +188,9 @@ test.describe('Balance Tracker', () => {
     // Merged: TC-012 + TC-013
     await goToStep(page, 2);
     // Balance type buttons
-    await expect(page.getByText('Minimum', { exact: true })).toBeVisible();
-    await expect(page.getByText('Closing', { exact: true })).toBeVisible();
-    await expect(page.getByText('Average', { exact: true })).toBeVisible();
+    await expect(page.getByText(/📉 Minimum/)).toBeVisible();
+    await expect(page.getByText(/📅 Closing/)).toBeVisible();
+    await expect(page.getByText(/📊 Average/)).toBeVisible();
     // Manual entry shows 12 inputs
     await page.getByText('Manual Entry').click();
     const inputs = page.locator('input[type="number"]');
@@ -324,11 +324,11 @@ test.describe('CSV Upload', () => {
     await expect(monthInputs.nth(0)).toHaveValue('3000');
     await expect(monthInputs.nth(1)).toHaveValue('2000');
     // Closing
-    await page.getByText('Closing', { exact: true }).first().click();
+    await page.getByText(/📅 Closing/).first().click();
     await expect(monthInputs.nth(0)).toHaveValue('4000');
     await expect(monthInputs.nth(1)).toHaveValue('6000');
     // Average
-    await page.getByText('Average', { exact: true }).first().click();
+    await page.getByText(/📊 Average/).first().click();
     await expect(monthInputs.nth(0)).toHaveValue('4000');
     await expect(monthInputs.nth(1)).toHaveValue('4000');
   });

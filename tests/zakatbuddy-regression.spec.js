@@ -1019,7 +1019,7 @@ test.describe('P2 — Edge Cases (UI & Calculation)', () => {
   test('REG-038: Closing balance type affects min-balance calculation', async ({ page }) => {
     await goToStep(page, 2);
     // Switch to Closing balance type
-    await page.getByText('Closing', { exact: true }).click();
+    await page.getByText(/📅 Closing/).click();
     await expect(page.getByText('End-of-month balance')).toBeVisible();
 
     await page.getByText('Manual Entry').click();
@@ -1068,7 +1068,7 @@ test.describe('P2 — Edge Cases (UI & Calculation)', () => {
     await expect(monthInputs.nth(0)).toHaveValue('4000');
 
     // Switch to Average (first match = balance type button, second = comparison card)
-    await page.getByText('Average', { exact: true }).first().click();
+    await page.getByText(/📊 Average/).first().click();
     await expect(page.getByText('Monthly average')).toBeVisible();
 
     // Mar avg=(4000+5000+6000)/3=5000, Apr avg=(3000+5000)/2=4000, May avg=(4500+5500)/2=5000

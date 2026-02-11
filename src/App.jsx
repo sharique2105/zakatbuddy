@@ -192,7 +192,7 @@ function WeightField({label,tip,weight,onWeightChange,pricePerGram,weightUnit,on
 }
 
 function Hdr({icon,title,desc}){
-  return(<div style={{marginBottom:14}}><div style={{fontSize:17,fontWeight:700,color:T.goldL,display:"flex",alignItems:"center",gap:8}}>{icon} {title}</div><div style={{fontSize:12,color:T.txtS,marginTop:3}}>{desc}</div></div>);
+  return(<div style={{marginBottom:14,display:"flex",alignItems:"baseline",flexWrap:"wrap",gap:"2px 8px"}}><div style={{fontSize:17,fontWeight:700,color:T.goldL,display:"flex",alignItems:"center",gap:8}}>{icon} {title}</div><div style={{fontSize:12,color:T.txtS}}>{desc}</div></div>);
 }
 
 function CatTotal({label,value,color,fmt}){
@@ -727,8 +727,7 @@ export default function ZakatBuddy(){
         <div className="zb-g2" style={s.g2}>
           {MADHABS.map(m=>(
             <div key={m.id} onClick={()=>setMadhab(m.id)} style={{...s.card,padding:"10px 14px",marginBottom:0,cursor:"pointer",border:`2px solid ${madhab===m.id?T.em:T.brd}`,background:madhab===m.id?T.em+"15":T.surf}}>
-              <div style={{fontWeight:700,fontSize:15,color:madhab===m.id?T.emL:T.txt}}>{m.name}</div>
-              <div style={{fontSize:11,color:T.txtM,marginTop:2}}>{m.d}</div>
+              <div style={{display:"flex",alignItems:"baseline",gap:6,flexWrap:"wrap"}}><span style={{fontWeight:700,fontSize:14,color:madhab===m.id?T.emL:T.txt}}>{m.name}</span><span style={{fontSize:10,color:T.txtM}}>{m.d}</span></div>
             </div>
           ))}
         </div>
@@ -769,8 +768,7 @@ export default function ZakatBuddy(){
           </div>
         ):(
           <div>
-            <div style={{fontSize:20,fontWeight:800,color:T.goldL,marginTop:4}}>{fmt(calc.nisab)}</div>
-            <div style={{fontSize:11,color:T.txtM,marginTop:2}}>Based on {nisabStd==="gold"?`${NISAB_GOLD}g gold @ ${sym}${goldLocal}/g`:`${NISAB_SILVER}g silver @ ${sym}${silverLocal}/g`}</div>
+            <div style={{display:"flex",alignItems:"baseline",flexWrap:"wrap",gap:"2px 8px",marginTop:4}}><span style={{fontSize:20,fontWeight:800,color:T.goldL}}>{fmt(calc.nisab)}</span><span style={{fontSize:11,color:T.txtM}}>Based on {nisabStd==="gold"?`${NISAB_GOLD}g gold @ ${sym}${goldLocal}/g`:`${NISAB_SILVER}g silver @ ${sym}${silverLocal}/g`}</span></div>
             <div style={{display:"inline-flex",alignItems:"center",gap:4,marginTop:6,padding:"2px 10px",borderRadius:12,background:priceSource==="live"?T.em+"22":T.goldD+"33",fontSize:10,color:priceSource==="live"?T.emL:T.goldL}}>
               <span style={{width:5,height:5,borderRadius:"50%",background:priceSource==="live"?T.em:T.gold}}/>
               {priceSource==="live"?"Live metal prices":"Approximate metal prices"}{currency!=="USD"?` • FX: 1 USD ≈ ${fxRate} ${currency}`:""}
@@ -803,18 +801,16 @@ export default function ZakatBuddy(){
     return wrap(
     <div style={s.card}>
       <Hdr icon="📊" title="12-Month Balance Tracker" desc="Track your minimum balance across the Hawl (lunar year)"/>
-      <div style={{...s.card,marginBottom:14,background:T.goldD+"22",border:`1px solid ${T.gold}33`,padding:14}}>
-        <div style={{fontSize:12,color:T.goldL,fontWeight:600,marginBottom:4}}>💡 Why does this matter?</div>
-        <div style={{fontSize:12,color:T.txtS,lineHeight:1.6}}>Many scholars (especially Hanafi) hold that Zakat is due on the <strong style={{color:T.txt}}>minimum balance</strong> held during the 12 lunar months, not just what you have today.</div>
+      <div style={{...s.card,marginBottom:10,background:T.goldD+"22",border:`1px solid ${T.gold}33`,padding:10}}>
+        <div style={{fontSize:12,color:T.txtS,lineHeight:1.6}}><span style={{color:T.goldL,fontWeight:600}}>💡 Why does this matter?</span>{" "}Many scholars (especially Hanafi) hold that Zakat is due on the <strong style={{color:T.txt}}>minimum balance</strong> held during the 12 lunar months, not just what you have today.</div>
       </div>
       {/* Calendar Type Toggle */}
       <div style={{marginBottom:16}}>
         <label style={s.label}>Calendar Type</label>
         <div style={{display:"flex",gap:8}}>
           {[{id:"gregorian",label:"🗓 English (Mar 2025 → Feb 2026)",desc:"Last Ramadan to current Ramadan"},{id:"hijri",label:"🌙 Hijri (Muharram → Dhul Hijjah)",desc:"Islamic lunar calendar"}].map(ct=>(
-            <div key={ct.id} onClick={()=>{setCalType(ct.id);setMBal(Array(12).fill(0));setUpData(null);setCsvBalances(null);setCsvRaw(null);setCsvHeaders([]);setShowMapper(false);setCsvError(null);}} style={{flex:1,padding:"10px 12px",borderRadius:8,cursor:"pointer",border:`2px solid ${calType===ct.id?T.em:T.brd}`,background:calType===ct.id?T.em+"15":T.bgS,transition:"all 0.2s"}}>
-              <div style={{fontSize:13,fontWeight:700,color:calType===ct.id?T.emL:T.txt}}>{ct.label}</div>
-              <div style={{fontSize:11,color:T.txtM,marginTop:2}}>{ct.desc}</div>
+            <div key={ct.id} onClick={()=>{setCalType(ct.id);setMBal(Array(12).fill(0));setUpData(null);setCsvBalances(null);setCsvRaw(null);setCsvHeaders([]);setShowMapper(false);setCsvError(null);}} style={{flex:1,padding:"8px 10px",borderRadius:8,cursor:"pointer",border:`2px solid ${calType===ct.id?T.em:T.brd}`,background:calType===ct.id?T.em+"15":T.bgS,transition:"all 0.2s"}}>
+              <div style={{display:"flex",alignItems:"baseline",gap:6,flexWrap:"wrap"}}><span style={{fontSize:12,fontWeight:700,color:calType===ct.id?T.emL:T.txt}}>{ct.label}</span><span style={{fontSize:10,color:T.txtM}}>{ct.desc}</span></div>
             </div>
           ))}
         </div>
@@ -825,9 +821,8 @@ export default function ZakatBuddy(){
         <div style={{display:"flex",gap:8}}>
           {[{id:"minimum",icon:"📉",label:"Minimum",desc:"Lowest point each month"},{id:"closing",icon:"📅",label:"Closing",desc:"End-of-month balance"},{id:"average",icon:"📊",label:"Average",desc:"Monthly average"}].map(bt=>(
             <div key={bt.id} onClick={()=>handleBalTypeChange(bt.id)} style={{flex:1,padding:"8px 10px",borderRadius:8,cursor:"pointer",textAlign:"center",border:`2px solid ${balType===bt.id?T.em:T.brd}`,background:balType===bt.id?T.em+"15":T.bgS,transition:"all 0.2s"}}>
-              <div style={{fontSize:18,marginBottom:2}}>{bt.icon}</div>
-              <div style={{fontSize:13,fontWeight:700,color:balType===bt.id?T.emL:T.txt}}>{bt.label}</div>
-              <div style={{fontSize:10,color:T.txtM,marginTop:2}}>{bt.desc}</div>
+              <div style={{fontSize:13,fontWeight:700,color:balType===bt.id?T.emL:T.txt}}>{bt.icon} {bt.label}</div>
+              <div style={{fontSize:10,color:T.txtM,marginTop:1}}>{bt.desc}</div>
             </div>
           ))}
         </div>
@@ -859,16 +854,12 @@ export default function ZakatBuddy(){
       {!balMode&&(
         <div className="zb-g2" style={s.g2}>
           <div onClick={()=>setBalMode("manual")} style={{...s.card,marginBottom:0,cursor:"pointer",textAlign:"center",border:`2px solid ${T.brd}`,transition:"all 0.2s"}}>
-            <div style={{fontSize:26,marginBottom:6}}>✏️</div>
-            <div style={{fontWeight:700,fontSize:14,marginBottom:3}}>Manual Entry</div>
-            <div style={{fontSize:12,color:T.txtS}}>Enter your {balTypeLabel.toLowerCase()} for each month</div>
-            <div style={{fontSize:11,color:T.txtM,marginTop:8}}>⏱ 2-3 minutes</div>
+            <div style={{fontWeight:700,fontSize:14,marginBottom:3}}>✏️ Manual Entry</div>
+            <div style={{fontSize:11,color:T.txtS}}>Enter your {balTypeLabel.toLowerCase()} for each month</div>
           </div>
           <div onClick={()=>setBalMode("upload")} style={{...s.card,marginBottom:0,cursor:"pointer",textAlign:"center",border:`2px solid ${T.brd}`,transition:"all 0.2s"}}>
-            <div style={{fontSize:26,marginBottom:6}}>📁</div>
-            <div style={{fontWeight:700,fontSize:14,marginBottom:3}}>Upload Statement</div>
-            <div style={{fontSize:12,color:T.txtS}}>Upload CSV — auto-calculates min, closing & average</div>
-            <div style={{fontSize:11,color:T.txtM,marginTop:8}}>⏱ 30 seconds</div>
+            <div style={{fontWeight:700,fontSize:14,marginBottom:3}}>📁 Upload Statement</div>
+            <div style={{fontSize:11,color:T.txtS}}>Upload CSV — auto-calculates min, closing & average</div>
           </div>
         </div>
       )}
@@ -1123,8 +1114,7 @@ export default function ZakatBuddy(){
           <div style={{display:"flex",gap:8}}>
             {[{id:"weight",label:"⚖️ Enter by Weight",desc:"Enter grams, tola, or troy oz"},{id:"value",label:"💰 Enter by Value",desc:`Enter amount in ${currency}`}].map(m=>(
               <div key={m.id} onClick={()=>setGoldInputMode(m.id)} style={{flex:1,padding:"10px 12px",borderRadius:8,cursor:"pointer",border:`2px solid ${goldInputMode===m.id?T.em:T.brd}`,background:goldInputMode===m.id?T.em+"15":T.bgS,transition:"all 0.2s"}}>
-                <div style={{fontSize:13,fontWeight:700,color:goldInputMode===m.id?T.emL:T.txt}}>{m.label}</div>
-                <div style={{fontSize:11,color:T.txtM,marginTop:2}}>{m.desc}</div>
+                <div style={{display:"flex",alignItems:"baseline",gap:6,flexWrap:"wrap"}}><span style={{fontSize:13,fontWeight:700,color:goldInputMode===m.id?T.emL:T.txt}}>{m.label}</span><span style={{fontSize:10,color:T.txtM}}>{m.desc}</span></div>
               </div>
             ))}
           </div>
@@ -1254,8 +1244,7 @@ export default function ZakatBuddy(){
 
         {/* Motivational Banner */}
         <div style={{textAlign:"center",padding:"14px 20px",background:calc.meetsNisab&&!calc.hawlBroken?T.goldD+"22":T.emD+"15",border:`1px solid ${calc.meetsNisab&&!calc.hawlBroken?T.gold+"33":T.em+"33"}`,borderRadius:10,marginBottom:10}}>
-          <div style={{fontSize:15,fontWeight:700,color:T.goldL,marginBottom:4}}>{calc.meetsNisab&&!calc.hawlBroken?"\u{1F932} May Allah accept your Zakat":calc.hawlBroken?"\u{1F932} Stay steadfast":"\u{1F932} Your intention is noted"}</div>
-          <div style={{fontSize:12,fontStyle:"italic",color:T.txtS,marginBottom:6}}>{calc.meetsNisab&&!calc.hawlBroken?"\u201CTake from their wealth a charity to purify and sanctify them.\u201D \u2014 Quran 9:103":calc.hawlBroken?"\u201CAllah does not burden a soul beyond that it can bear.\u201D \u2014 Quran 2:286":"\u201CActions are judged by intentions.\u201D \u2014 Hadith (Bukhari)"}</div>
+          <div style={{fontSize:14,fontWeight:700,color:T.goldL,marginBottom:4}}>{calc.meetsNisab&&!calc.hawlBroken?"\u{1F932} May Allah accept your Zakat":calc.hawlBroken?"\u{1F932} Stay steadfast":"\u{1F932} Your intention is noted"}{" "}<span style={{fontWeight:400,fontStyle:"italic",fontSize:12,color:T.txtS}}>{calc.meetsNisab&&!calc.hawlBroken?"\u201CTake from their wealth a charity to purify and sanctify them.\u201D \u2014 Quran 9:103":calc.hawlBroken?"\u201CAllah does not burden a soul beyond that it can bear.\u201D \u2014 Quran 2:286":"\u201CActions are judged by intentions.\u201D \u2014 Hadith (Bukhari)"}</span></div>
           <div style={{fontSize:12,color:T.txtM,lineHeight:1.5}}>{calc.meetsNisab&&!calc.hawlBroken?"Your Zakat purifies your wealth and uplifts those in need. Pay it with a joyful heart.":calc.hawlBroken?"Your wealth dipped below Nisab during the year, so Zakat isn\u2019t due now. Keep tracking \u2014 may Allah bless your efforts.":"Even though Zakat isn\u2019t due this year, your effort to check shows sincerity. May Allah increase your blessings."}</div>
         </div>
 
@@ -1289,8 +1278,7 @@ export default function ZakatBuddy(){
 
         {/* Asnaf */}
         <div style={{...s.card,padding:16,marginBottom:10}}>
-          <div style={{fontSize:15,fontWeight:700,color:T.txt,marginBottom:2}}>Who Receives Zakat?</div>
-          <div style={{fontSize:11,color:T.txtM,marginBottom:8}}>The 8 categories from Quran 9:60</div>
+          <div style={{display:"flex",alignItems:"baseline",gap:8,flexWrap:"wrap",marginBottom:8}}><span style={{fontSize:15,fontWeight:700,color:T.txt}}>Who Receives Zakat?</span><span style={{fontSize:11,color:T.txtM}}>The 8 categories from Quran 9:60</span></div>
           <div className="zb-g4" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:8}}>
             {ASNAF.map(x=>(
               <div key={x.n} style={{display:"flex",gap:6,padding:"6px 8px",background:T.bgS,borderRadius:6}}>
