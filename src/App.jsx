@@ -1232,20 +1232,20 @@ export default function ZakatBuddy(){
         </div>
 
         {/* Wealth Summary */}
-        <div style={s.card}>
-          <div style={{fontSize:16,fontWeight:700,color:T.txt,marginBottom:16}}>Wealth Summary</div>
-          <div className="zb-g3-sm" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12}}>
+        <div style={{...s.card,padding:16,marginBottom:10}}>
+          <div style={{fontSize:15,fontWeight:700,color:T.txt,marginBottom:8}}>Wealth Summary</div>
+          <div className="zb-g3-sm" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
             {[{l:"Gross Wealth",v:fmt(calc.gross),c:T.txt},{l:"Deductions",v:`- ${fmt(calc.ded)}`,c:T.err},{l:"Net Zakatable",v:fmt(calc.net),c:T.emL}].map(x=>(
-              <div key={x.l} style={{textAlign:"center",padding:12,background:T.bgS,borderRadius:8}}>
+              <div key={x.l} style={{textAlign:"center",padding:8,background:T.bgS,borderRadius:6}}>
                 <div style={{fontSize:11,color:T.txtM}}>{x.l}</div>
-                <div style={{fontSize:18,fontWeight:800,color:x.c,marginTop:4}}>{x.v}</div>
+                <div style={{fontSize:16,fontWeight:800,color:x.c,marginTop:2}}>{x.v}</div>
               </div>
             ))}
           </div>
           {Math.round(calc.eff*100)!==Math.round(calc.net*100)&&(
-            <div style={{marginTop:12,padding:"10px 14px",background:T.emD+"22",border:`1px solid ${T.em}33`,borderRadius:8}}>
+            <div style={{marginTop:8,padding:"6px 12px",background:T.emD+"22",border:`1px solid ${T.em}33`,borderRadius:6}}>
               <div style={{fontSize:12,color:T.emL,fontWeight:600}}>ℹ️ Adjusted calculation basis: {fmt(calc.eff)}</div>
-              <div style={{fontSize:11,color:T.txtS,marginTop:4}}>
+              <div style={{fontSize:11,color:T.txtS,marginTop:2}}>
                 {a.crops>0&&`Crops (${fmt(a.crops)}) taxed separately at ${a.irrigated?"5%":"10%"}, not 2.5%. `}
                 {calc.hasMinBal&&calc.minBal>0&&calc.minBal<calc.cash&&`Cash adjusted to 12-month minimum balance of ${fmt(calc.minBal)}. `}
               </div>
@@ -1270,11 +1270,11 @@ export default function ZakatBuddy(){
         )}
 
         {/* Details */}
-        <div style={s.card}>
-          <div style={{fontSize:16,fontWeight:700,color:T.txt,marginBottom:12}}>Calculation Details</div>
-          <div className="zb-g2" style={s.g2}>
+        <div style={{...s.card,padding:16,marginBottom:10}}>
+          <div style={{fontSize:15,fontWeight:700,color:T.txt,marginBottom:6}}>Calculation Details</div>
+          <div className="zb-g2" style={{...s.g2,gap:8}}>
             {[{l:"Madhab",v:MADHABS.find(m=>m.id===madhab)?.name},{l:"Nisab Standard",v:customNisab!==null?"Custom override":(nisabStd==="gold"?"Gold":"Silver")},{l:"Nisab Threshold",v:fmt(calc.nisab)},{l:"Zakat Rate",v:"2.5%"},{l:"Currency",v:`${sym} ${currency}`},{l:"Jewelry Rule",v:calc.jewExempt?"Worn exempt":"All zakatable"}].map(x=>(
-              <div key={x.l} style={{display:"flex",justifyContent:"space-between",padding:"8px 12px",background:T.bgS,borderRadius:6}}>
+              <div key={x.l} style={{display:"flex",justifyContent:"space-between",padding:"5px 10px",background:T.bgS,borderRadius:4}}>
                 <span style={{fontSize:12,color:T.txtM}}>{x.l}</span>
                 <span style={{fontSize:12,fontWeight:600,color:T.txt}}>{x.v}</span>
               </div>
@@ -1283,14 +1283,14 @@ export default function ZakatBuddy(){
         </div>
 
         {/* Asnaf */}
-        <div style={s.card}>
-          <div style={{fontSize:16,fontWeight:700,color:T.txt,marginBottom:4}}>Who Receives Zakat?</div>
-          <div style={{fontSize:12,color:T.txtM,marginBottom:16}}>The 8 categories from Quran 9:60</div>
-          <div className="zb-g2" style={s.g2}>
+        <div style={{...s.card,padding:16,marginBottom:10}}>
+          <div style={{fontSize:15,fontWeight:700,color:T.txt,marginBottom:2}}>Who Receives Zakat?</div>
+          <div style={{fontSize:11,color:T.txtM,marginBottom:8}}>The 8 categories from Quran 9:60</div>
+          <div className="zb-g2" style={{...s.g2,gap:8}}>
             {ASNAF.map(x=>(
-              <div key={x.n} style={{display:"flex",gap:10,padding:"10px 12px",background:T.bgS,borderRadius:8}}>
-                <span style={{fontSize:22}}>{x.i}</span>
-                <div><div style={{fontSize:12,fontWeight:700,color:T.txt}}>{x.t}</div><div style={{fontSize:10,color:T.goldL,fontStyle:"italic"}}>{x.n}</div><div style={{fontSize:10,color:T.txtM,marginTop:2}}>{x.d}</div></div>
+              <div key={x.n} style={{display:"flex",gap:8,padding:"6px 10px",background:T.bgS,borderRadius:6}}>
+                <span style={{fontSize:18}}>{x.i}</span>
+                <div><div style={{fontSize:11,fontWeight:700,color:T.txt}}>{x.t} <span style={{fontSize:9,color:T.goldL,fontStyle:"italic",fontWeight:400}}>({x.n})</span></div><div style={{fontSize:10,color:T.txtM,marginTop:1}}>{x.d}</div></div>
               </div>
             ))}
           </div>
