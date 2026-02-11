@@ -645,7 +645,7 @@ export default function ZakatBuddy(){
         </div>
         {faqSection}
         <p style={{fontSize:11,color:T.txtM,marginTop:20,fontStyle:"italic"}}>"Whoever pays the Zakat on his wealth will have its evil removed from him." — Ibn Khuzaimah</p>
-        <div style={{fontSize:11,color:T.txtM,marginTop:24}}>Built by <a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none"}}>Sharique Shaikh</a>{" "}<a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none",fontSize:10}}>in</a>{" · "}<a href="https://x.com/shariquesh1" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none",fontSize:10}}>𝕏</a> • Powered by Claude AI • Made with ❤️</div>
+        <div style={{fontSize:11,color:T.txtM,marginTop:24}}>Built by <a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none"}}>Sharique Shaikh</a>{" "}<a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none",fontSize:10}}>in</a> • Powered by Claude AI • Made with ❤️</div>
       </div>
     </div>
   );
@@ -1301,7 +1301,7 @@ export default function ZakatBuddy(){
           <button style={s.btnP} onClick={resetAll}>Start New Calculation</button>
         </div>
         {faqSection}
-        <div style={{fontSize:11,color:T.txtM,marginTop:24,textAlign:"center",paddingBottom:24}}>Built by <a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none"}}>Sharique Shaikh</a>{" "}<a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none",fontSize:10}}>in</a>{" · "}<a href="https://x.com/shariquesh1" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none",fontSize:10}}>𝕏</a> • Powered by Claude AI • Made with ❤️</div>
+        <div style={{fontSize:11,color:T.txtM,marginTop:24,textAlign:"center",paddingBottom:24}}>Built by <a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none"}}>Sharique Shaikh</a>{" "}<a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none",fontSize:10}}>in</a> • Powered by Claude AI • Made with ❤️</div>
       </div>
     </div>
   );
