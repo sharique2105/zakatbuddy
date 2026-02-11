@@ -1221,14 +1221,15 @@ export default function ZakatBuddy(){
         {header}
         {/* Zakat Result + Wealth Summary */}
         <div style={{background:(calc.meetsNisab&&!calc.hawlBroken?T.em:T.err)+"15",border:`1px solid ${(calc.meetsNisab&&!calc.hawlBroken?T.em:T.err)}33`,borderRadius:12,padding:16,textAlign:"center",margin:"12px 0 10px"}}>
-          <div style={{fontSize:12,color:T.txtS,textTransform:"uppercase",letterSpacing:1}}>{calc.meetsNisab&&!calc.hawlBroken?"Your Zakat Due":"Zakat Status"}</div>
-          {calc.meetsNisab&&!calc.hawlBroken?(
-            <><div style={{fontSize:36,fontWeight:800,color:T.goldL,margin:"4px 0",letterSpacing:"-1px"}}>{fmt(calc.total)}</div><div style={{fontSize:12,color:T.txtS}}>2.5% on {fmt(calc.eff)}{calc.agrZ>0?` + agricultural Zakat of ${fmt(calc.agrZ)}`:""}</div></>
-          ):calc.hawlBroken?(
-            <><div style={{fontSize:22,fontWeight:800,color:T.err,margin:"4px 0"}}>Hawl Not Complete</div><div style={{fontSize:12,color:T.txtS}}>Wealth dropped below Nisab ({fmt(calc.nisab)}) during the year.</div></>
-          ):(
-            <><div style={{fontSize:22,fontWeight:800,color:T.txtS,margin:"4px 0"}}>Below Nisab</div><div style={{fontSize:12,color:T.txtS}}>Net wealth {fmt(calc.net)} is below Nisab of {fmt(calc.nisab)}.</div></>
-          )}
+          <div style={{display:"flex",alignItems:"baseline",justifyContent:"center",flexWrap:"wrap",gap:"0 8px",margin:"2px 0"}}>
+            {calc.meetsNisab&&!calc.hawlBroken?(
+              <><span style={{fontSize:13,color:T.txtS}}>Your Zakat Due:</span><span data-testid="zakat-amount" style={{fontSize:22,fontWeight:800,color:T.goldL}}>{fmt(calc.total)}</span><span style={{fontSize:12,color:T.txtS}}>(2.5% on {fmt(calc.eff)}{calc.agrZ>0?` + agricultural Zakat of ${fmt(calc.agrZ)}`:""})</span></>
+            ):calc.hawlBroken?(
+              <><span style={{fontSize:16,fontWeight:800,color:T.err}}>Hawl Not Complete</span><span style={{fontSize:12,color:T.txtS}}>— Wealth dropped below Nisab ({fmt(calc.nisab)}) during the year.</span></>
+            ):(
+              <><span style={{fontSize:16,fontWeight:800,color:T.txtS}}>Below Nisab</span><span style={{fontSize:12,color:T.txtS}}>— Net wealth {fmt(calc.net)} is below Nisab of {fmt(calc.nisab)}.</span></>
+            )}
+          </div>
           <div style={{borderTop:`1px solid ${(calc.meetsNisab&&!calc.hawlBroken?T.em:T.err)}`,margin:"12px 0 10px",opacity:0.3}}/>
           <div className="zb-g3-sm" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
             {[{l:"Gross Wealth",v:fmt(calc.gross),c:T.txt},{l:"Deductions",v:`- ${fmt(calc.ded)}`,c:T.err},{l:"Net Zakatable",v:fmt(calc.net),c:T.emL}].map(x=>(

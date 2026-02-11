@@ -1250,7 +1250,7 @@ test.describe('PDF Content', () => {
     await stocksField.fill('2000');
     await clickNextTo(page, 5, 9);
     // Capture Zakat amount from UI
-    const zakatText = await page.locator('text=Your Zakat Due').locator('..').locator('div').nth(1).innerText();
+    const zakatText = await page.getByTestId('zakat-amount').innerText();
     const html = await getPdfHtml(page);
     // Zakat amount matches
     expect(html).toContain('Your Zakat Due');
