@@ -139,6 +139,7 @@ const RESPONSIVE_CSS=`
   .zb-g2{grid-template-columns:1fr!important}
   .zb-g3{grid-template-columns:1fr 1fr!important}
   .zb-g3-sm{grid-template-columns:1fr!important}
+  .zb-g4{grid-template-columns:1fr 1fr!important}
   .zb-flex-col{flex-direction:column!important}
   .zb-ctr{padding:0 12px!important}
   .zb-features{gap:6px!important}
@@ -146,6 +147,7 @@ const RESPONSIVE_CSS=`
 }
 @media(max-width:400px){
   .zb-g3{grid-template-columns:1fr!important}
+  .zb-g4{grid-template-columns:1fr!important}
 }
 `;
 
@@ -1289,11 +1291,11 @@ export default function ZakatBuddy(){
         <div style={{...s.card,padding:16,marginBottom:10}}>
           <div style={{fontSize:15,fontWeight:700,color:T.txt,marginBottom:2}}>Who Receives Zakat?</div>
           <div style={{fontSize:11,color:T.txtM,marginBottom:8}}>The 8 categories from Quran 9:60</div>
-          <div className="zb-g2" style={{...s.g2,gap:8}}>
+          <div className="zb-g4" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:8}}>
             {ASNAF.map(x=>(
-              <div key={x.n} style={{display:"flex",gap:8,padding:"6px 10px",background:T.bgS,borderRadius:6}}>
-                <span style={{fontSize:18}}>{x.i}</span>
-                <div><div style={{fontSize:11,fontWeight:700,color:T.txt}}>{x.t} <span style={{fontSize:9,color:T.goldL,fontStyle:"italic",fontWeight:400}}>({x.n})</span></div><div style={{fontSize:10,color:T.txtM,marginTop:1}}>{x.d}</div></div>
+              <div key={x.n} style={{display:"flex",gap:6,padding:"6px 8px",background:T.bgS,borderRadius:6}}>
+                <span style={{fontSize:16}}>{x.i}</span>
+                <div><div style={{fontSize:10,fontWeight:700,color:T.txt}}>{x.t} <span style={{fontSize:8,color:T.goldL,fontStyle:"italic",fontWeight:400}}>({x.n})</span></div><div style={{fontSize:9,color:T.txtM,marginTop:1}}>{x.d}</div></div>
               </div>
             ))}
           </div>
