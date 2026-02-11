@@ -1257,22 +1257,6 @@ export default function ZakatBuddy(){
           <div style={{fontSize:12,color:T.txtM,lineHeight:1.5}}>{calc.meetsNisab&&!calc.hawlBroken?"Your Zakat purifies your wealth and uplifts those in need. Pay it with a joyful heart.":calc.hawlBroken?"Your wealth dipped below Nisab during the year, so Zakat isn\u2019t due now. Keep tracking \u2014 may Allah bless your efforts.":"Even though Zakat isn\u2019t due this year, your effort to check shows sincerity. May Allah increase your blessings."}</div>
         </div>
 
-        {/* Breakdown */}
-        {calc.bd.length>0&&(
-          <div style={s.card}>
-            <div style={{fontSize:16,fontWeight:700,color:T.txt,marginBottom:16}}>Breakdown by Category</div>
-            <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={calc.bd} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke={T.brd}/>
-                <XAxis type="number" tick={{fill:T.txtM,fontSize:11}}/>
-                <YAxis type="category" dataKey="name" tick={{fill:T.txtS,fontSize:12}} width={110}/>
-                <Tooltip contentStyle={{background:T.surf,border:`1px solid ${T.brd}`,borderRadius:8,color:T.txt}} formatter={v=>[fmt(v),"Value"]}/>
-                <Bar dataKey="value" radius={[0,6,6,0]}>{calc.bd.map((e,i)=><Cell key={i} fill={e.color}/>)}</Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        )}
-
         {/* Details */}
         <div style={{...s.card,padding:16,marginBottom:10}}>
           <div style={{fontSize:15,fontWeight:700,color:T.txt,marginBottom:6}}>Calculation Details</div>
@@ -1285,6 +1269,21 @@ export default function ZakatBuddy(){
             ))}
           </div>
         </div>
+
+        {/* Breakdown */}
+        {calc.bd.length>0&&(
+          <div style={{...s.card,padding:"10px 14px"}}>
+            <div style={{fontSize:13,fontWeight:700,color:T.txt,marginBottom:4}}>Breakdown by Category</div>
+            <ResponsiveContainer width="100%" height={calc.bd.length*22+16}>
+              <BarChart data={calc.bd} layout="vertical" margin={{top:0,right:4,bottom:0,left:0}} barSize={14}>
+                <XAxis type="number" hide/>
+                <YAxis type="category" dataKey="name" tick={{fill:T.txtS,fontSize:10}} width={80} axisLine={false} tickLine={false}/>
+                <Tooltip contentStyle={{background:T.surf,border:`1px solid ${T.brd}`,borderRadius:8}} labelStyle={{color:T.txt}} itemStyle={{color:T.txt}} formatter={v=>[fmt(v),"Value"]}/>
+                <Bar dataKey="value" radius={[0,4,4,0]}>{calc.bd.map((e,i)=><Cell key={i} fill={e.color}/>)}</Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        )}
 
         {/* Asnaf */}
         <div style={{...s.card,padding:16,marginBottom:10}}>
