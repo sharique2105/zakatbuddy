@@ -199,6 +199,59 @@ test.describe('Balance Tracker', () => {
 });
 
 // ============================================================
+// 3b. AUTO-FILL (Step 2 → Step 3)
+// ============================================================
+test.describe('Auto-Fill (Step 2 → Step 3)', () => {
+  test('TC-068: auto-fill Step 3 bank from Step 2 manual balances', async ({ page }) => {
+    await goToStep(page, 2);
+    await page.getByText('Manual Entry').click();
+    const balInputs = page.locator('input[type="number"]');
+    // Fill all 12 months with $5,300 — minBal = $5,300, no adjustment
+    for (let i = 0; i < 12; i++) await balInputs.nth(i).fill('5300');
+
+    // Navigate to Step 3
+    await page.getByRole('button', { name: /Next/ }).click();
+    await expect(page.getByText('Cash & Savings')).toBeVisible();
+
+    // Bank Accounts should be auto-filled with $5,300 (month 11, most recent)
+    const bankInput = page.locator('input[type="number"]').nth(1);
+    await expect(bankInput).toHaveValue('5300');
+
+    // Hint text visible
+    await expect(page.getByText(/Pre-filled from your Balance Tracker/)).toBeVisible();
+
+    // Zakat calculation uses auto-filled value: $5,300 × 2.5% = $132.50
+    // minBal = $5,300 (all months same), no adjustment
+    await clickNextTo(page, 3, 9);
+    await expect(page.getByText('Your Zakat Due')).toBeVisible();
+    await expect(page.getByText('$132.50').first()).toBeVisible();
+  });
+
+  test('TC-069: auto-fill hint disappears when user edits bank field', async ({ page }) => {
+    await goToStep(page, 2);
+    await page.getByText('Manual Entry').click();
+    const balInputs = page.locator('input[type="number"]');
+    for (let i = 0; i < 12; i++) await balInputs.nth(i).fill('6000');
+
+    // Navigate to Step 3 — auto-fill triggers
+    await page.getByRole('button', { name: /Next/ }).click();
+    await expect(page.getByText('Cash & Savings')).toBeVisible();
+
+    // Hint visible
+    await expect(page.getByText(/Pre-filled from your Balance Tracker/)).toBeVisible();
+    const bankInput = page.locator('input[type="number"]').nth(1);
+    await expect(bankInput).toHaveValue('6000');
+
+    // Edit the value — hint should disappear
+    await bankInput.fill('10000');
+    await expect(page.getByText(/Pre-filled from your Balance Tracker/)).toHaveCount(0);
+
+    // Value sticks after edit
+    await expect(bankInput).toHaveValue('10000');
+  });
+});
+
+// ============================================================
 // 4. CSV UPLOAD
 // ============================================================
 test.describe('CSV Upload', () => {
@@ -486,6 +539,23 @@ test.describe('Agriculture & Deductions', () => {
     await expect(debtField).toHaveValue('2000');
   });
 
+  test('TC-066: irrigation type toggle changes rate label', async ({ page }) => {
+    await goToStep(page, 7);
+
+    // Default: Artificially Irrigated (5%)
+    const irrigSelect = page.locator('select').filter({ hasText: 'Artificially Irrigated' });
+    await expect(irrigSelect).toBeVisible();
+    await expect(irrigSelect).toHaveValue('i');
+
+    // Switch to Rain-fed (10%)
+    await irrigSelect.selectOption('r');
+    await expect(irrigSelect).toHaveValue('r');
+
+    // Switch back to Irrigated
+    await irrigSelect.selectOption('i');
+    await expect(irrigSelect).toHaveValue('i');
+  });
+
   test('TC-019: Calculate Zakat navigates to results', async ({ page }) => {
     await goToStep(page, 8);
     await page.getByRole('button', { name: /Calculate Zakat/ }).click();
@@ -567,6 +637,44 @@ test.describe('Results Page', () => {
     for (const name of asnafNames) {
       await expect(page.getByText(name)).toBeVisible();
     }
+  });
+
+  test('TC-065: feedback widget: rate, comment, submit, persistence', async ({ page }) => {
+    // Navigate to results with $50k bank (above Nisab)
+    await goToStep(page, 3);
+    const cashInputs = page.locator('input[type="number"]');
+    await cashInputs.nth(1).fill('50000');
+    await clickNextTo(page, 3, 9);
+
+    // Stars render (5 empty stars visible)
+    await expect(page.getByText('☆').first()).toBeVisible();
+
+    // Click 4th star
+    const stars = page.locator('span').filter({ hasText: /^[★☆]$/ });
+    await stars.nth(3).click();
+
+    // Comment textarea + submit button appear after rating
+    const textarea = page.locator('textarea');
+    await expect(textarea).toBeVisible();
+    await expect(page.getByRole('button', { name: /Submit Feedback/ })).toBeVisible();
+
+    // Enter comment and submit
+    await textarea.fill('Great tool!');
+    await page.getByRole('button', { name: /Submit Feedback/ }).click();
+
+    // Thank you message replaces widget
+    await expect(page.getByText('✅ Thank you for your feedback!')).toBeVisible();
+    await expect(page.getByRole('button', { name: /Submit Feedback/ })).toHaveCount(0);
+
+    // Persistence: reload → widget stays hidden
+    await page.reload();
+    await expect(page.getByText('Your Zakat Due')).toBeVisible();
+    await expect(page.getByText('✅ Thank you for your feedback!')).toBeVisible();
+    await expect(page.locator('textarea')).toHaveCount(0);
+
+    // Verify localStorage key
+    const fbState = await page.evaluate(() => localStorage.getItem('zakatbuddy-feedback'));
+    expect(fbState).toBe('sent');
   });
 
   test('TC-025: multi-category breakdown chart with correct Zakat', async ({ page }) => {
@@ -1107,6 +1215,39 @@ test.describe('localStorage Persistence', () => {
     await expect(restoredBal.nth(0)).toHaveValue('1000');
     await expect(restoredBal.nth(1)).toHaveValue('2000');
     await expect(restoredBal.nth(2)).toHaveValue('3000');
+  });
+
+  test('TC-067: gold entry mode (value) persists after reload', async ({ page }) => {
+    await goToStep(page, 4);
+
+    // Default is weight mode
+    await expect(page.getByText('⚖️ Enter by Weight')).toBeVisible();
+    await expect(page.locator('select').filter({ hasText: 'Grams' }).first()).toBeVisible();
+
+    // Switch to value mode
+    await page.getByText('💰 Enter by Value').click();
+    const goldInputs = page.locator('input[type="number"]');
+    await goldInputs.nth(0).fill('5000');   // Gold Jewelry
+    await goldInputs.nth(1).fill('3000');   // Gold Bars
+
+    // Verify weight selectors gone
+    await expect(page.locator('select').filter({ hasText: 'Grams' })).toHaveCount(0);
+
+    // Reload
+    await page.reload();
+    await expect(page.getByText('🪙 Gold & Silver')).toBeVisible();
+
+    // Value mode restored — no weight unit dropdown
+    await expect(page.locator('select').filter({ hasText: 'Grams' })).toHaveCount(0);
+
+    // Values preserved
+    const restoredInputs = page.locator('input[type="number"]');
+    await expect(restoredInputs.nth(0)).toHaveValue('5000');
+    await expect(restoredInputs.nth(1)).toHaveValue('3000');
+
+    // localStorage confirms mode
+    const saved = JSON.parse(await page.evaluate(() => localStorage.getItem('zakatbuddy-state')));
+    expect(saved.goldInputMode).toBe('value');
   });
 
   test('TC-051: resetAll clears user data and karat from localStorage', async ({ page }) => {

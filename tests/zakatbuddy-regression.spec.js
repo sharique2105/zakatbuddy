@@ -1293,3 +1293,150 @@ test.describe('P3 — UI/Cosmetic', () => {
   });
 
 });
+
+// ============================================================
+// BATCH 6: Gap Coverage (REG-051 to REG-053)
+// ============================================================
+
+test.describe('P0 — Maliki Madhab', () => {
+
+  test('REG-051: Maliki full E2E — jewelry exempt, bars + bank counted', async ({ page }) => {
+    await goToStep(page, 1);
+    await page.getByText('Maliki').click();
+
+    await clickNextTo(page, 1, 3);
+    const cashInputs = page.locator('input[type="number"]');
+    await cashInputs.nth(1).fill('10000');   // Bank
+
+    await clickNextTo(page, 3, 4);
+    // Exempt banner visible for Maliki
+    await expect(page.getByText(/regularly worn gold jewelry is exempt/)).toBeVisible();
+    await expect(page.getByText(/Maliki/)).toBeVisible();
+
+    const weightInputs = page.locator('input[type="number"]');
+    await weightInputs.nth(0).fill('100');   // Gold Jewelry (100g, exempt)
+    await weightInputs.nth(1).fill('50');    // Gold Bars (50g, counted)
+
+    await clickNextTo(page, 4, 9);
+
+    // Jewelry exempt → only bars: 50g × $95/g = $4,750
+    // Bank = $10,000, total = $14,750
+    // Zakat = $14,750 × 2.5% = $368.75
+    await expect(page.getByText('Your Zakat Due')).toBeVisible();
+    await expect(page.getByText('$368.75').first()).toBeVisible();
+    await expect(page.getByText('Worn exempt')).toBeVisible();
+  });
+
+});
+
+test.describe('P1 — Recalculate Flow', () => {
+
+  test('REG-052: Recalculate preserves all settings and asset data', async ({ page }) => {
+    // Set non-default settings
+    await goToStep(page, 1);
+    await page.getByText("Shafi'i").click();
+    const currSelect = page.locator('select').nth(0);
+    await currSelect.selectOption('GBP');
+
+    // Enter assets across multiple steps
+    await clickNextTo(page, 1, 3);
+    const cashInputs = page.locator('input[type="number"]');
+    await cashInputs.nth(1).fill('20000');   // Bank
+
+    await clickNextTo(page, 3, 4);
+    const weightInputs = page.locator('input[type="number"]');
+    await weightInputs.nth(1).fill('30');    // Gold Bars
+
+    await clickNextTo(page, 4, 9);
+    await expect(page.getByText('Your Zakat Due')).toBeVisible();
+
+    // Click Recalculate
+    await page.getByRole('button', { name: /Recalculate/ }).click();
+
+    // Verify we're on step 1
+    await expect(page.getByText('Step 1 of 8')).toBeVisible();
+
+    // Settings preserved: Shafi'i selected, GBP selected
+    const currValue = await page.locator('select').nth(0).inputValue();
+    expect(currValue).toBe('GBP');
+
+    // Navigate forward — assets preserved
+    await clickNextTo(page, 1, 3);
+    await expect(page.locator('input[type="number"]').nth(1)).toHaveValue('20000');
+
+    await clickNextTo(page, 3, 4);
+    await expect(page.locator('input[type="number"]').nth(1)).toHaveValue('30');
+  });
+
+  test('REG-053: Custom Nisab + GBP currency E2E', async ({ page }) => {
+    await goToStep(page, 1);
+
+    // Select GBP
+    const currSelect = page.locator('select').nth(0);
+    await currSelect.selectOption('GBP');
+
+    // Enable custom Nisab override
+    await page.getByLabel('Override manually').check();
+    const nisabInput = page.locator('input[type="number"]').first();
+    await nisabInput.fill('3000');
+
+    // Enter bank balance
+    await clickNextTo(page, 1, 3);
+    const cashInputs = page.locator('input[type="number"]');
+    await cashInputs.nth(1).fill('10000');
+    await clickNextTo(page, 3, 9);
+
+    // Results: Custom override shown with £ symbol
+    await expect(page.getByText('Custom override')).toBeVisible();
+    await expect(page.getByText('£10,000.00').first()).toBeVisible();
+    // Zakat = £10,000 × 2.5% = £250.00
+    await expect(page.getByText('£250.00').first()).toBeVisible();
+    await expect(page.getByText('£ GBP')).toBeVisible();
+
+    // PDF also shows custom override + GBP
+    const html = await getPdfHtml(page);
+    expect(html).toContain('Custom override');
+    expect(html).toContain('GBP');
+    expect(html).toContain('£');
+  });
+
+});
+
+// ============================================================
+// BATCH 7: Auto-Fill Guard Conditions (REG-054 to REG-055)
+// ============================================================
+
+test.describe('P1 — Auto-Fill Guard Conditions', () => {
+
+  test('REG-054: auto-fill does not trigger when Step 2 has no balances', async ({ page }) => {
+    // Go to Step 2, do NOT enter any balances, click Next
+    await goToStep(page, 2);
+    await page.getByRole('button', { name: /Next/ }).click();
+    await expect(page.getByText('Cash & Savings')).toBeVisible();
+
+    // Bank Accounts should be empty (no auto-fill)
+    const bankInput = page.locator('input[type="number"]').nth(1);
+    await expect(bankInput).toHaveValue('');
+
+    // No hint text
+    await expect(page.getByText(/Pre-filled from your Balance Tracker/)).toHaveCount(0);
+  });
+
+  test('REG-055: auto-fill picks most recent month with data', async ({ page }) => {
+    await goToStep(page, 2);
+    await page.getByText('Manual Entry').click();
+    const balInputs = page.locator('input[type="number"]');
+    // Only fill months 0 and 11 — month 11 should win
+    await balInputs.nth(0).fill('3000');
+    await balInputs.nth(11).fill('9000');
+
+    await page.getByRole('button', { name: /Next/ }).click();
+    await expect(page.getByText('Cash & Savings')).toBeVisible();
+
+    // Should use month 11 ($9,000), not month 0 ($3,000)
+    const bankInput = page.locator('input[type="number"]').nth(1);
+    await expect(bankInput).toHaveValue('9000');
+    await expect(page.getByText(/Pre-filled from your Balance Tracker/)).toBeVisible();
+  });
+
+});

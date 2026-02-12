@@ -161,9 +161,9 @@ function Tip({text}){
   );
 }
 
-function Field({label,tip,value,onChange,prefix}){
+function Field({label,tip,value,onChange,prefix,highlight}){
   return(
-    <div style={{marginBottom:10}}>
+    <div style={{marginBottom:10,padding:highlight?10:0,borderRadius:highlight?8:0,border:highlight?`1px solid ${T.em}55`:"none",background:highlight?T.em+"11":"transparent",transition:"all 0.3s"}}>
       <label style={s.label}>{label}{tip&&<Tip text={tip}/>}</label>
       <div style={{position:"relative"}}>
         {prefix&&<span style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)",color:T.txtM,fontSize:14}}>{prefix}</span>}
@@ -217,6 +217,7 @@ export default function ZakatBuddy(){
   const[mBal,setMBal]=useState(saved?.mBal??Array(12).fill(0));
   const[upData,setUpData]=useState(null);
   const[csvBalances,setCsvBalances]=useState(null);
+  const[bankAutoFilled,setBankAutoFilled]=useState(false);
   const[a,setA]=useState(saved?.a??{
     cashOnHand:0,bankAccounts:0,foreignCurrency:0,fixedDeposits:0,
     goldJewelry:0,goldBars:0,silver:0,
@@ -663,7 +664,7 @@ export default function ZakatBuddy(){
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 0 16px",gap:12}}>
       <button style={s.btnS} onClick={()=>setStep(x=>Math.max(1,x-1))}>← Back</button>
       <span style={{fontSize:12,color:T.txtM}}>{["","Settings","Balance Tracker","Cash","Gold & Silver","Investments","Business","Agriculture","Deductions"][step]}</span>
-      <button style={step===8?s.btnG:s.btnP} onClick={()=>setStep(x=>Math.min(9,x+1))}>{step===8?"Calculate Zakat →":"Next →"}</button>
+      <button style={step===8?s.btnG:s.btnP} onClick={()=>{if(step===2&&a.bankAccounts===0&&mBal.some(b=>b>0)){let val=0;if(csvBalances){for(let i=11;i>=0;i--){if(csvBalances.closing[i]>0){val=csvBalances.closing[i];break;}}}else{for(let i=11;i>=0;i--){if(mBal[i]>0){val=mBal[i];break;}}}if(val>0){ua("bankAccounts",val);setBankAutoFilled(true);}}setStep(x=>Math.min(9,x+1));}}>{step===8?"Calculate Zakat →":"Next →"}</button>
     </div>
   );
 
@@ -683,7 +684,7 @@ export default function ZakatBuddy(){
     localStorage.removeItem("zakatbuddy-state");
     setStep(0);setA({cashOnHand:0,bankAccounts:0,foreignCurrency:0,fixedDeposits:0,goldJewelry:0,goldBars:0,silver:0,stocks:0,crypto:0,retirement:0,sukuk:0,mutualFunds:0,inventory:0,receivables:0,businessCash:0,rentalIncome:0,crops:0,irrigated:true,livestock:0,debtsOwed:0,bizLiab:0,taxesOwed:0,persDebts:0});
     setMBal(Array(12).fill(0));setBalMode(null);setUpData(null);setCalType("gregorian");setCsvBalances(null);setBalType("minimum");setCsvRaw(null);setCsvHeaders([]);setShowMapper(false);setCsvPreview([]);setCsvMapping({date:null,balance:null});setCustomNisab(null);setCsvError(null);
-    setGoldInputMode("weight");setWeightUnit("g");setGoldKarat(24);setGoldJewelryWeight(0);setGoldBarsWeight(0);setSilverWeight(0);setExpandedFaq(null);setShowHomeWarning(false);
+    setGoldInputMode("weight");setWeightUnit("g");setGoldKarat(24);setGoldJewelryWeight(0);setGoldBarsWeight(0);setSilverWeight(0);setExpandedFaq(null);setShowHomeWarning(false);setBankAutoFilled(false);
   };
 
   const header=(
@@ -1096,7 +1097,8 @@ export default function ZakatBuddy(){
       <Hdr icon="💵" title="Cash & Savings" desc="All cash, bank balances, and fixed deposits"/>
       <div className="zb-g2" style={s.g2}>
         <Field label="Cash on Hand" tip={TIPS.cashOnHand} value={a.cashOnHand} onChange={v=>ua("cashOnHand",v)} prefix={sym}/>
-        <Field label="Bank Accounts" tip={TIPS.bankAccounts} value={a.bankAccounts} onChange={v=>ua("bankAccounts",v)} prefix={sym}/>
+        <Field label="Bank Accounts" tip={bankAutoFilled?"Auto-filled from your Step 2 Balance Tracker — this is your most recent month's balance. Edit if your current balance is different.":TIPS.bankAccounts} value={a.bankAccounts} onChange={v=>{ua("bankAccounts",v);setBankAutoFilled(false);}} prefix={sym} highlight={bankAutoFilled&&a.bankAccounts>0}/>
+        {bankAutoFilled&&a.bankAccounts>0&&<div style={{fontSize:11,color:T.emL,marginTop:-6,marginBottom:8,display:"flex",alignItems:"center",gap:4}}><span>📊</span> Pre-filled from your Balance Tracker (most recent month). You can edit this.</div>}
         <Field label="Fixed Deposits" value={a.fixedDeposits} onChange={v=>ua("fixedDeposits",v)} prefix={sym}/>
         <Field label="Foreign Currency" tip={TIPS.foreignCurrency} value={a.foreignCurrency} onChange={v=>ua("foreignCurrency",v)} prefix={sym}/>
       </div>
