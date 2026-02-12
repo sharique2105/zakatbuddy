@@ -1,7 +1,8 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine, Cell } from "recharts";
-import { track } from "@vercel/analytics";
 import * as Papa from "papaparse";
+
+const ga=(event,params)=>{if(window.gtag)window.gtag("event",event,params);};
 
 const T = {
   bg: "#0F1A14", bgS: "#1A2B22", surf: "#1E3328", em: "#10B981", emL: "#34D399", emD: "#065F46",
@@ -474,7 +475,7 @@ export default function ZakatBuddy(){
 
   // PDF Export via printable report
   const exportPDF=()=>{
-    track("download_pdf",{currency,madhab});
+    ga("download_pdf",{currency,madhab});
     const months=calType==="hijri"?HIJRI:GREG_FULL;
     const balTypeLabel={minimum:"Minimum Balance",closing:"Closing Balance",average:"Average Balance"}[balType];
     const madhabName=MADHABS.find(m=>m.id===madhab)?.name;
@@ -638,7 +639,7 @@ export default function ZakatBuddy(){
             </div>
           )}
         </div>
-        <button style={s.btnG} onClick={()=>{track("begin_calculation");setStep(1);}}>Begin Zakat Calculation →</button>
+        <button style={s.btnG} onClick={()=>{ga("begin_calculation");setStep(1);}}>Begin Zakat Calculation →</button>
         <div className="zb-features" style={{display:"flex",flexWrap:"wrap",gap:10,marginTop:20,justifyContent:"center",maxWidth:500,margin:"20px auto 0"}}>
           {[{icon:"🕌",label:"4 Madhabs"},{icon:"⚖️",label:"Gold & Silver by Weight"},{icon:"💰",label:"Full Asset Coverage"},{icon:"📊",label:"12-Month Balance Tracking"},{icon:"📄",label:"PDF Report"},{icon:"📁",label:"CSV Upload"},{icon:"🌍",label:"12 Currencies"},{icon:"📈",label:"Live Gold & Silver Prices"},{icon:"🔒",label:"Private & Free"},{icon:"💾",label:"Auto-Save Progress"},{icon:"📚",label:"Educational Tooltips"},{icon:"⏳",label:"Hawl Tracking"}].map(f=>(
             <span key={f.label} style={{display:"inline-flex",alignItems:"center",gap:4,padding:"4px 12px",borderRadius:20,fontSize:12,fontWeight:600,background:T.emD+"44",color:T.emL,whiteSpace:"nowrap"}}>{f.icon} {f.label}</span>
@@ -666,7 +667,7 @@ export default function ZakatBuddy(){
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 0 16px",gap:12}}>
       <button style={s.btnS} onClick={()=>setStep(x=>Math.max(1,x-1))}>← Back</button>
       <span style={{fontSize:12,color:T.txtM}}>{["","Settings","Balance Tracker","Cash","Gold & Silver","Investments","Business","Agriculture","Deductions"][step]}</span>
-      <button style={step===8?s.btnG:s.btnP} onClick={()=>{if(step===2&&a.bankAccounts===0&&mBal.some(b=>b>0)){let val=0;if(csvBalances){for(let i=11;i>=0;i--){if(csvBalances.closing[i]>0){val=csvBalances.closing[i];break;}}}else{for(let i=11;i>=0;i--){if(mBal[i]>0){val=mBal[i];break;}}}if(val>0){ua("bankAccounts",val);setBankAutoFilled(true);}}if(step===8)track("calculate_zakat",{madhab,currency,nisabStd});else track("step_next",{from:step,to:step+1});setStep(x=>Math.min(9,x+1));}}>{step===8?"Calculate Zakat →":"Next →"}</button>
+      <button style={step===8?s.btnG:s.btnP} onClick={()=>{if(step===2&&a.bankAccounts===0&&mBal.some(b=>b>0)){let val=0;if(csvBalances){for(let i=11;i>=0;i--){if(csvBalances.closing[i]>0){val=csvBalances.closing[i];break;}}}else{for(let i=11;i>=0;i--){if(mBal[i]>0){val=mBal[i];break;}}}if(val>0){ua("bankAccounts",val);setBankAutoFilled(true);}}if(step===8)ga("calculate_zakat",{madhab,currency,nisab_std:nisabStd});else ga("step_next",{from_step:step,to_step:step+1});setStep(x=>Math.min(9,x+1));}}>{step===8?"Calculate Zakat →":"Next →"}</button>
     </div>
   );
 
