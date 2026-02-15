@@ -13,10 +13,12 @@ const T = {
 // Feedback: Google Sheet via Apps Script (set your deployed web app URL here)
 const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbzDw4zvhB2YQ1Y8TDxZiBp-DH0l4NWfm8wEEgd0GpTEeI3jaQ8UxMxvUs45XdapIaZL/exec";
 
-// Ramadan 2026 starts approx Feb 17, 2026 (subject to moon sighting)
-const RAMADAN_START = new Date("2026-02-17T00:00:00");
+// Ramadan 2026 starts approx Feb 18, 2026 (subject to moon sighting)
+const RAMADAN_START = new Date("2026-02-18T00:00:00");
+const RAMADAN_END = new Date("2026-03-19T00:00:00");
 const getRamadanCountdown=()=>{
   const now=new Date();
+  if(now>=RAMADAN_END)return null;
   const diff=RAMADAN_START-now;
   if(diff<=0)return{active:true,days:0,hours:0,label:"Ramadan Mubarak! 🌙"};
   const days=Math.floor(diff/(1000*60*60*24));
@@ -614,7 +616,7 @@ export default function ZakatBuddy(){
         <p style={{fontSize:16,color:T.txtS,margin:"8px 0 4px",fontStyle:"italic"}}>Your Smart Zakat Companion</p>
         <p style={{fontSize:13,color:T.txtM,maxWidth:440,margin:"0 auto 24px"}}>Calculate your Zakat accurately with multi-madhab support, 12-month minimum balance tracking, and a complete breakdown of your zakatable wealth.</p>
         {/* Ramadan Countdown */}
-        <div style={{maxWidth:400,margin:"0 auto 24px",padding:"16px 20px",background:countdown.active?`linear-gradient(135deg,${T.goldD}44,${T.emD}44)`:T.surf,border:`1px solid ${countdown.active?T.gold:T.brd}`,borderRadius:12}}>
+        {countdown&&<div style={{maxWidth:400,margin:"0 auto 24px",padding:"16px 20px",background:countdown.active?`linear-gradient(135deg,${T.goldD}44,${T.emD}44)`:T.surf,border:`1px solid ${countdown.active?T.gold:T.brd}`,borderRadius:12}}>
           {countdown.active?(
             <div>
               <div style={{fontSize:28,marginBottom:4}}>🌙</div>
@@ -638,7 +640,7 @@ export default function ZakatBuddy(){
               <div style={{fontSize:11,color:T.txtM,marginTop:4}}>Calculate your Zakat before Ramadan begins</div>
             </div>
           )}
-        </div>
+        </div>}
         <button style={s.btnG} onClick={()=>{ga("begin_calculation");setStep(1);}}>Begin Zakat Calculation →</button>
         <div className="zb-features" style={{display:"flex",flexWrap:"wrap",gap:10,marginTop:20,justifyContent:"center",maxWidth:500,margin:"20px auto 0"}}>
           {[{icon:"🕌",label:"4 Madhabs"},{icon:"⚖️",label:"Gold & Silver by Weight"},{icon:"💰",label:"Full Asset Coverage"},{icon:"📊",label:"12-Month Balance Tracking"},{icon:"📄",label:"PDF Report"},{icon:"📁",label:"CSV Upload"},{icon:"🌍",label:"12 Currencies"},{icon:"📈",label:"Live Gold & Silver Prices"},{icon:"🔒",label:"Private & Free"},{icon:"💾",label:"Auto-Save Progress"},{icon:"📚",label:"Educational Tooltips"},{icon:"⏳",label:"Hawl Tracking"}].map(f=>(
