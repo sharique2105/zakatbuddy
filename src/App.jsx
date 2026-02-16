@@ -6,7 +6,7 @@ const ga=(event,params)=>{if(window.gtag)window.gtag("event",event,params);};
 
 const T = {
   bg: "#0F1A14", bgS: "#1A2B22", surf: "#1E3328", em: "#10B981", emL: "#34D399", emD: "#065F46",
-  gold: "#F59E0B", goldL: "#FBBF24", goldD: "#92400E", txt: "#F0FDF4", txtS: "#A7C4B5", txtM: "#5E8A72",
+  gold: "#F59E0B", goldL: "#FBBF24", goldD: "#92400E", txt: "#F0FDF4", txtS: "#A7C4B5", txtM: "#7DA892",
   brd: "#2D4F3E", err: "#EF4444",
 };
 
@@ -660,7 +660,7 @@ export default function ZakatBuddy(){
         </div>
         {faqSection}
         <p style={{fontSize:11,color:T.txtM,marginTop:20,fontStyle:"italic"}}>"Whoever pays the Zakat on his wealth will have its evil removed from him." — Ibn Khuzaimah</p>
-        <div style={{fontSize:11,color:T.txtM,marginTop:24}}>Built by <a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none"}}>Sharique Shaikh</a>{" "}<a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none",fontSize:10}}>in</a> • Powered by Claude AI • Made with ❤️</div>
+        <div style={{fontSize:11,color:T.txtM,marginTop:24}}>Built by <a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none"}}>Sharique Shaikh</a>{" "}<a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" style={{color:T.emL,textDecoration:"none",fontSize:10}}>in</a> • Powered by Claude AI • Made with ❤️</div>
       </div>
     </div>
   );
@@ -694,7 +694,7 @@ export default function ZakatBuddy(){
 
   const header=(
     <div style={{display:"flex",alignItems:"center",justifyContent:"center",padding:"14px 0 6px",borderBottom:`1px solid ${T.brd}`,position:"relative"}}>
-      {step>=1&&step<=9&&<button onClick={()=>step===9?resetAll():setShowHomeWarning(true)} style={{position:"absolute",left:0,background:"none",border:`1px solid ${T.brd}`,borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:18,lineHeight:1,color:T.txtS}} title="Return to Home">🏠</button>}
+      {step>=1&&step<=9&&<button onClick={()=>step===9?resetAll():setShowHomeWarning(true)} style={{position:"absolute",left:0,background:"none",border:`1px solid ${T.brd}`,borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:18,lineHeight:1,color:T.txtS}} title="Return to Home" aria-label="Return to home">🏠</button>}
       <div style={{textAlign:"center"}}>
         <h1 style={{fontSize:24,fontWeight:800,margin:0,background:`linear-gradient(135deg,${T.emL},${T.gold})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>🕌 ZakatBuddy</h1>
         <div style={{fontSize:11,color:T.txtM,marginTop:4}}>Powered by Claude AI</div>
@@ -980,7 +980,7 @@ export default function ZakatBuddy(){
             </button>
           </div>
           <label style={{border:`2px dashed ${T.brd}`,borderRadius:12,padding:32,textAlign:"center",cursor:"pointer",display:"block",transition:"all 0.2s"}}>
-            <input type="file" accept=".csv,.tsv" onChange={handleFile} style={{display:"none"}}/>
+            <input type="file" accept=".csv,.tsv" onChange={handleFile} aria-label="Upload CSV file" style={{display:"none"}}/>
             <div style={{fontSize:40,marginBottom:8}}>📄</div>
             <div style={{fontSize:14,fontWeight:600,color:T.txt,marginBottom:4}}>Drop CSV here or click to browse</div>
             <div style={{fontSize:12,color:T.txtM}}>Supports any bank's CSV format • Your data never leaves your device</div>
@@ -1312,17 +1312,17 @@ export default function ZakatBuddy(){
         {!fbSent&&<div style={{maxWidth:420,margin:"0 auto 24px",padding:20,background:T.surf,border:`1px solid ${T.brd}`,borderRadius:12,textAlign:"center"}}>
           <div style={{fontSize:14,color:T.txt,marginBottom:12}}>How was your experience?</div>
           <div style={{display:"flex",justifyContent:"center",gap:6,marginBottom:fbRating?12:0}}>
-            {[1,2,3,4,5].map(n=><span key={n} style={{fontSize:28,cursor:"pointer",color:(fbHover||fbRating)>=n?"#D4AF37":"#5E8A72",transition:"color 0.15s"}} onMouseEnter={()=>setFbHover(n)} onMouseLeave={()=>setFbHover(0)} onClick={()=>setFbRating(n)}>{(fbHover||fbRating)>=n?"★":"☆"}</span>)}
+            {[1,2,3,4,5].map(n=><span key={n} role="button" aria-label={`Rate ${n} star${n>1?"s":""}`} style={{fontSize:28,cursor:"pointer",color:(fbHover||fbRating)>=n?"#D4AF37":"#7DA892",transition:"color 0.15s"}} onMouseEnter={()=>setFbHover(n)} onMouseLeave={()=>setFbHover(0)} onClick={()=>setFbRating(n)}>{(fbHover||fbRating)>=n?"★":"☆"}</span>)}
           </div>
           {fbRating>0&&<>
-            <textarea value={fbComment} onChange={e=>setFbComment(e.target.value)} placeholder="Any suggestions? (optional)" rows={2} style={{width:"100%",boxSizing:"border-box",padding:8,borderRadius:8,border:`1px solid ${T.brd}`,background:T.bgS,color:T.txt,fontSize:13,resize:"vertical",marginBottom:10,fontFamily:"inherit"}}/>
+            <textarea value={fbComment} onChange={e=>setFbComment(e.target.value)} aria-label="Feedback comment" placeholder="Any suggestions? (optional)" rows={2} style={{width:"100%",boxSizing:"border-box",padding:8,borderRadius:8,border:`1px solid ${T.brd}`,background:T.bgS,color:T.txt,fontSize:13,resize:"vertical",marginBottom:10,fontFamily:"inherit"}}/>
             <button style={{...s.btnP,fontSize:13,padding:"8px 24px"}} onClick={()=>{try{fetch(FEEDBACK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({rating:fbRating,comment:fbComment})});}catch{}setFbSent(true);try{localStorage.setItem("zakatbuddy-feedback","sent");}catch{}}}>Submit Feedback</button>
           </>}
         </div>}
         {fbSent&&<div style={{maxWidth:420,margin:"0 auto 24px",padding:16,background:T.surf,border:`1px solid ${T.brd}`,borderRadius:12,textAlign:"center",color:T.emL,fontSize:14}}>✅ Thank you for your feedback!</div>}
 
         {faqSection}
-        <div style={{fontSize:11,color:T.txtM,marginTop:24,textAlign:"center",paddingBottom:24}}>Built by <a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none"}}>Sharique Shaikh</a>{" "}<a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none",fontSize:10}}>in</a> • Powered by Claude AI • Made with ❤️</div>
+        <div style={{fontSize:11,color:T.txtM,marginTop:24,textAlign:"center",paddingBottom:24}}>Built by <a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" style={{color:T.emL,textDecoration:"none"}}>Sharique Shaikh</a>{" "}<a href="https://www.linkedin.com/in/shariqueshaikh1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" style={{color:T.emL,textDecoration:"none",fontSize:10}}>in</a> • Powered by Claude AI • Made with ❤️</div>
       </div>
     </div>
   );
