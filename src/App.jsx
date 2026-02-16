@@ -612,7 +612,7 @@ export default function ZakatBuddy(){
       <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:`radial-gradient(ellipse at 20% 20%,${T.emD}15 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,${T.goldD}10 0%,transparent 50%)`,pointerEvents:"none"}}/>
       <div className="zb-ctr" style={{...s.ctr,textAlign:"center",padding:"40px 20px"}}>
         <div style={{fontSize:64,marginBottom:16}}>🕌</div>
-        <h1 style={{fontSize:38,fontWeight:800,margin:0,background:`linear-gradient(135deg,${T.emL},${T.gold})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>ZakatBuddy</h1>
+        <h1 style={{fontSize:38,fontWeight:800,margin:0,background:`linear-gradient(135deg,${T.emL},${T.gold})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>ZakatBuddy — Free Zakat Calculator</h1>
         <p style={{fontSize:16,color:T.txtS,margin:"8px 0 4px",fontStyle:"italic"}}>Your Smart Zakat Companion</p>
         <p style={{fontSize:13,color:T.txtM,maxWidth:440,margin:"0 auto 24px"}}>Calculate your Zakat accurately with multi-madhab support, 12-month minimum balance tracking, and a complete breakdown of your zakatable wealth.</p>
         {/* Ramadan Countdown */}
