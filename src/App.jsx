@@ -13,18 +13,10 @@ const T = {
 // Feedback: Google Sheet via Apps Script (set your deployed web app URL here)
 const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbzDw4zvhB2YQ1Y8TDxZiBp-DH0l4NWfm8wEEgd0GpTEeI3jaQ8UxMxvUs45XdapIaZL/exec";
 
-// Ramadan 2026 starts approx Feb 18, 2026 (subject to moon sighting)
-const RAMADAN_START = new Date("2026-02-18T00:00:00");
-const RAMADAN_END = new Date("2026-03-19T00:00:00");
-const getRamadanCountdown=()=>{
-  const now=new Date();
-  if(now>=RAMADAN_END)return null;
-  const diff=RAMADAN_START-now;
-  if(diff<=0)return{active:true,days:0,hours:0,label:"Ramadan Mubarak! 🌙"};
-  const days=Math.floor(diff/(1000*60*60*24));
-  const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
-  return{active:false,days,hours,label:days===0?`${hours} hours until Ramadan`:days===1?"Tomorrow is Ramadan!":days<7?`${days} days until Ramadan`:days<30?`${days} days until Ramadan`:days<60?`${Math.ceil(days/7)} weeks until Ramadan`:`${Math.round(days/30)} months until Ramadan`};
-};
+// Ramadan 2026 banner window (approx Feb 1 – Mar 25, covers all regional dates)
+const RAMADAN_BANNER_START = new Date("2026-02-01T00:00:00");
+const RAMADAN_BANNER_END = new Date("2026-03-25T00:00:00");
+const isRamadanSeason=()=>{const now=new Date();return now>=RAMADAN_BANNER_START&&now<RAMADAN_BANNER_END;};
 
 const HIJRI = ["Muharram","Safar","Rabi al-Awwal","Rabi al-Thani","Jumada al-Ula","Jumada al-Thani","Rajab","Sha'ban","Ramadan","Shawwal","Dhul Qi'dah","Dhul Hijjah"];
 
@@ -214,7 +206,7 @@ export default function ZakatBuddy(){
   const[goldPrice,setGoldPrice]=useState(FALLBACK_GOLD);
   const[silverPrice,setSilverPrice]=useState(FALLBACK_SILVER);
   const[priceSource,setPriceSource]=useState("fallback");
-  const[countdown,setCountdown]=useState(getRamadanCountdown());
+  const[showRamadan]=useState(isRamadanSeason());
   const[balMode,setBalMode]=useState(saved?.balMode??null);
   const[calType,setCalType]=useState(saved?.calType??"gregorian");
   const[balType,setBalType]=useState(saved?.balType??"minimum");
@@ -312,11 +304,6 @@ export default function ZakatBuddy(){
     fetchPrices();
   },[]);
 
-  // Countdown timer
-  useEffect(()=>{
-    const timer=setInterval(()=>setCountdown(getRamadanCountdown()),60000);
-    return()=>clearInterval(timer);
-  },[]);
 
   // Inject responsive CSS
   useEffect(()=>{
@@ -615,31 +602,12 @@ export default function ZakatBuddy(){
         <h1 style={{fontSize:38,fontWeight:800,margin:0,background:`linear-gradient(135deg,${T.emL},${T.gold})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>ZakatBuddy — Free Zakat Calculator</h1>
         <p style={{fontSize:16,color:T.txtS,margin:"8px 0 4px",fontStyle:"italic"}}>Your Smart Zakat Companion</p>
         <p style={{fontSize:13,color:T.txtM,maxWidth:440,margin:"0 auto 24px"}}>Calculate your Zakat accurately with multi-madhab support, 12-month minimum balance tracking, and a complete breakdown of your zakatable wealth.</p>
-        {/* Ramadan Countdown */}
-        {countdown&&<div style={{maxWidth:400,margin:"0 auto 24px",padding:"16px 20px",background:countdown.active?`linear-gradient(135deg,${T.goldD}44,${T.emD}44)`:T.surf,border:`1px solid ${countdown.active?T.gold:T.brd}`,borderRadius:12}}>
-          {countdown.active?(
-            <div>
-              <div style={{fontSize:28,marginBottom:4}}>🌙</div>
-              <div style={{fontSize:18,fontWeight:800,color:T.goldL}}>Ramadan Mubarak!</div>
-              <div style={{fontSize:12,color:T.txtS,marginTop:4}}>It's time to calculate and pay your Zakat</div>
-            </div>
-          ):(
-            <div>
-              <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:16}}>
-                <div>
-                  <div style={{fontSize:32,fontWeight:800,color:T.goldL,lineHeight:1}}>{countdown.days}</div>
-                  <div style={{fontSize:10,color:T.txtM,textTransform:"uppercase",letterSpacing:1}}>days</div>
-                </div>
-                <div style={{fontSize:24,color:T.brd}}>:</div>
-                <div>
-                  <div style={{fontSize:32,fontWeight:800,color:T.goldL,lineHeight:1}}>{countdown.hours}</div>
-                  <div style={{fontSize:10,color:T.txtM,textTransform:"uppercase",letterSpacing:1}}>hours</div>
-                </div>
-              </div>
-              <div style={{fontSize:13,color:T.emL,fontWeight:600,marginTop:8}}>🌙 {countdown.label}</div>
-              <div style={{fontSize:11,color:T.txtM,marginTop:4}}>Calculate your Zakat before Ramadan begins</div>
-            </div>
-          )}
+        {/* Ramadan Banner */}
+        {showRamadan&&<div style={{maxWidth:400,margin:"0 auto 24px",padding:"16px 20px",background:`linear-gradient(135deg,${T.goldD}44,${T.emD}44)`,border:`1px solid ${T.gold}`,borderRadius:12,textAlign:"center"}}>
+          <div style={{fontSize:28,marginBottom:4}}>🌙</div>
+          <div style={{fontSize:18,fontWeight:800,color:T.goldL}}>Ramadan Mubarak!</div>
+          <div style={{fontSize:12,color:T.txtS,marginTop:6}}>Ramadan begins soon — exact dates vary by region and moon sighting.</div>
+          <div style={{fontSize:12,color:T.txtM,marginTop:8,fontStyle:"italic"}}>"Take from their wealth a charity to purify and cleanse them." — Quran 9:103</div>
         </div>}
         <button style={s.btnG} onClick={()=>{ga("begin_calculation");setStep(1);}}>Begin Zakat Calculation →</button>
         <div className="zb-features" style={{display:"flex",flexWrap:"wrap",gap:10,marginTop:20,justifyContent:"center",maxWidth:500,margin:"20px auto 0"}}>
