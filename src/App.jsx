@@ -603,7 +603,7 @@ export default function ZakatBuddy(){
         <p style={{fontSize:16,color:T.txtS,margin:"8px 0 4px",fontStyle:"italic"}}>Your Smart Zakat Companion</p>
         <p style={{fontSize:13,color:T.txtM,maxWidth:440,margin:"0 auto 24px"}}>Calculate your Zakat accurately with multi-madhab support, 12-month minimum balance tracking, and a complete breakdown of your zakatable wealth.</p>
         {/* Ramadan Banner */}
-        {showRamadan&&<div style={{maxWidth:400,margin:"0 auto 24px",padding:"16px 20px",background:`linear-gradient(135deg,${T.goldD}44,${T.emD}44)`,border:`1px solid ${T.gold}`,borderRadius:12,textAlign:"center"}}>
+        {showRamadan&&<div style={{maxWidth:520,margin:"0 auto 24px",padding:"16px 20px",background:`linear-gradient(135deg,${T.goldD}44,${T.emD}44)`,border:`1px solid ${T.gold}`,borderRadius:12,textAlign:"center"}}>
           <div style={{fontSize:28,marginBottom:4}}>🌙</div>
           <div style={{fontSize:18,fontWeight:800,color:T.goldL}}>Ramadan Mubarak!</div>
           <div style={{fontSize:12,color:T.txtS,marginTop:6}}>Ramadan begins soon — exact dates vary by region and moon sighting.</div>
