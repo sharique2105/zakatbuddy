@@ -604,7 +604,7 @@ export default function ZakatBuddy(){
         <div style={{fontSize:64,marginBottom:16}}>🕌</div>
         <h1 style={{fontSize:38,fontWeight:800,margin:0,background:`linear-gradient(135deg,${T.emL},${T.gold})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>ZakatBuddy — Free Zakat Calculator</h1>
         <p style={{fontSize:16,color:T.txtS,margin:"8px 0 4px",fontStyle:"italic"}}>Your Smart Zakat Companion</p>
-        <p style={{fontSize:13,color:T.txtM,maxWidth:440,margin:"0 auto 24px"}}>Calculate your Zakat accurately with multi-madhab support, 12-month minimum balance tracking, and a complete breakdown of your zakatable wealth.</p>
+        <p style={{fontSize:13,color:T.txtM,maxWidth:580,margin:"0 auto 24px"}}>Calculate your Zakat accurately with multi-madhab support, 12-month minimum balance tracking, and a complete breakdown of your zakatable wealth.</p>
         {/* Ramadan Banner */}
         {showRamadan&&<div style={{maxWidth:600,margin:"0 auto 24px",padding:"16px 20px",background:`linear-gradient(135deg,${T.goldD}44,${T.emD}44)`,border:`1px solid ${T.gold}`,borderRadius:12,textAlign:"center"}}>
           <div style={{fontSize:28,marginBottom:4}}>🌙</div>
