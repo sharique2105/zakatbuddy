@@ -600,7 +600,7 @@ export default function ZakatBuddy(){
     <div style={s.app}>
       <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:`radial-gradient(ellipse at 20% 20%,${T.emD}15 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,${T.goldD}10 0%,transparent 50%)`,pointerEvents:"none"}}/>
       <div className="zb-ctr" style={{...s.ctr,textAlign:"center",padding:"40px 20px"}}>
-        <button onClick={scrollToFaq} style={{position:"absolute",top:12,right:12,background:"none",border:`1px solid ${T.brd}`,borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:18,lineHeight:1,color:T.txtS}} title="Frequently Asked Questions" aria-label="Frequently Asked Questions">?</button>
+        <button onClick={scrollToFaq} style={{position:"absolute",top:12,right:12,background:T.goldD+"44",border:`1px solid ${T.brd}`,borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:18,lineHeight:1,color:T.txtS}} title="Frequently Asked Questions" aria-label="Frequently Asked Questions">?</button>
         <div style={{fontSize:64,marginBottom:16}}>🕌</div>
         <h1 style={{fontSize:38,fontWeight:800,margin:0,background:`linear-gradient(135deg,${T.emL},${T.gold})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>ZakatBuddy — Free Zakat Calculator</h1>
         <p style={{fontSize:16,color:T.txtS,margin:"8px 0 4px",fontStyle:"italic"}}>Your Smart Zakat Companion</p>
@@ -670,7 +670,7 @@ export default function ZakatBuddy(){
         <h1 style={{fontSize:24,fontWeight:800,margin:0,background:`linear-gradient(135deg,${T.emL},${T.gold})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>🕌 ZakatBuddy</h1>
         <div style={{fontSize:11,color:T.txtM,marginTop:4}}>Powered by Claude AI</div>
       </div>
-      <button onClick={scrollToFaq} style={{position:"absolute",right:0,background:"none",border:`1px solid ${T.brd}`,borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:18,lineHeight:1,color:T.txtS}} title="Frequently Asked Questions" aria-label="Frequently Asked Questions">?</button>
+      <button onClick={scrollToFaq} style={{position:"absolute",right:0,background:T.goldD+"44",border:`1px solid ${T.brd}`,borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:18,lineHeight:1,color:T.txtS}} title="Frequently Asked Questions" aria-label="Frequently Asked Questions">?</button>
     </div>
   );
 
