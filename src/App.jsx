@@ -576,8 +576,10 @@ export default function ZakatBuddy(){
 
   const totalSteps=8;
 
+  const scrollToFaq=()=>document.getElementById("faq-section")?.scrollIntoView({behavior:"smooth"});
+
   const faqSection=(
-    <div style={{marginTop:40,paddingBottom:32}}>
+    <div id="faq-section" style={{marginTop:40,paddingBottom:32}}>
       <div style={{fontSize:18,fontWeight:700,color:T.goldL,marginBottom:16,textAlign:"center"}}>Frequently Asked Questions</div>
       <div style={{maxWidth:700,margin:"0 auto"}}>
         {FAQ.map((item,i)=>(
@@ -598,6 +600,7 @@ export default function ZakatBuddy(){
     <div style={s.app}>
       <div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:`radial-gradient(ellipse at 20% 20%,${T.emD}15 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,${T.goldD}10 0%,transparent 50%)`,pointerEvents:"none"}}/>
       <div className="zb-ctr" style={{...s.ctr,textAlign:"center",padding:"40px 20px"}}>
+        <button onClick={scrollToFaq} style={{position:"absolute",top:12,right:12,background:"none",border:`1px solid ${T.brd}`,borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:18,lineHeight:1,color:T.txtS}} title="Frequently Asked Questions" aria-label="Frequently Asked Questions">?</button>
         <div style={{fontSize:64,marginBottom:16}}>🕌</div>
         <h1 style={{fontSize:38,fontWeight:800,margin:0,background:`linear-gradient(135deg,${T.emL},${T.gold})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>ZakatBuddy — Free Zakat Calculator</h1>
         <p style={{fontSize:16,color:T.txtS,margin:"8px 0 4px",fontStyle:"italic"}}>Your Smart Zakat Companion</p>
@@ -606,7 +609,7 @@ export default function ZakatBuddy(){
         {showRamadan&&<div style={{maxWidth:600,margin:"0 auto 24px",padding:"16px 20px",background:`linear-gradient(135deg,${T.goldD}44,${T.emD}44)`,border:`1px solid ${T.gold}`,borderRadius:12,textAlign:"center"}}>
           <div style={{fontSize:28,marginBottom:4}}>🌙</div>
           <div style={{fontSize:18,fontWeight:800,color:T.goldL}}>Ramadan Mubarak!</div>
-          <div style={{fontSize:12,color:T.txtS,marginTop:6}}>Calculate your Zakat accurately with multi-madhab support, 12-month minimum balance tracking, and a complete breakdown of your zakatable wealth.</div>
+          <div style={{fontSize:12,color:T.txtS,marginTop:6}}>Calculate and fulfil your Zakat obligation this Ramadan.</div>
           <div style={{fontSize:12,color:T.txtM,marginTop:8,fontStyle:"italic"}}>"Take from their wealth a charity to purify and cleanse them." — Quran 9:103</div>
         </div>}
         <button style={s.btnG} onClick={()=>{ga("begin_calculation");setStep(1);}}>Begin Zakat Calculation →</button>
@@ -667,6 +670,7 @@ export default function ZakatBuddy(){
         <h1 style={{fontSize:24,fontWeight:800,margin:0,background:`linear-gradient(135deg,${T.emL},${T.gold})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>🕌 ZakatBuddy</h1>
         <div style={{fontSize:11,color:T.txtM,marginTop:4}}>Powered by Claude AI</div>
       </div>
+      <button onClick={scrollToFaq} style={{position:"absolute",right:0,background:"none",border:`1px solid ${T.brd}`,borderRadius:8,padding:"6px 10px",cursor:"pointer",fontSize:18,lineHeight:1,color:T.txtS}} title="Frequently Asked Questions" aria-label="Frequently Asked Questions">?</button>
     </div>
   );
 
